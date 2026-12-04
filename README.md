@@ -44,11 +44,10 @@ The default values for the variables are set in [`defaults/main.yml`](https://gi
 
 ```yaml
 ---
-# Zabbix version selection 'zabbix-agent' or 'zabbix-agent2'
-zabbix_agent_version: "zabbix-agent2"
+# Which agent to install: "zabbix-agent2" (default) or "zabbix-agent" (the classic agent).
+zabbix_agent_package: zabbix-agent2
 
 # Values used to configure zabbix_agent.
-
 zabbix_agent_server_address: "127.0.0.1"
 zabbix_agent_listen_port: 10050
 zabbix_agent_server_active_address: "127.0.0.1"
@@ -59,7 +58,7 @@ zabbix_agent_hostname: "{{ ansible_facts['fqdn'] }}"
 zabbix_agent_hostmetadata: system.uname
 zabbix_agent_timeout: 3
 
-# Enable logging of remote commands by setting this value to 1.
+# Enable logging of remote commands by setting this value to 1. (Only used by "zabbix-agent", agent2 has no such option.)
 zabbix_agent_logremotecommands: "1"
 ```
 
