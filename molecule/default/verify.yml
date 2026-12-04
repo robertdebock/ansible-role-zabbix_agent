@@ -11,3 +11,23 @@
     - name: Check if port 10050 is open
       ansible.builtin.wait_for:
         port: 10050
+
+    - name: Read the agent configuration
+      ansible.builtin.slurp:
+        src: /etc/zabbix/zabbix_agent2.conf
+      register: zabbix_agent_verify_conf
+
+    - name: Test if zabbix-agent2 is configured
+      ansible.builtin.assert:
+        that:
+          - "'zabbix_agent2.log' in zabbix_agent_verify_conf.content | b64decode"
+        quiet: true
+
+    - name: Gather the service facts
+      ansible.builtin.service_facts:
+
+    - name: Test if the zabbix-agent2 service is running
+      ansible.builtin.assert:
+        that:
+          - ansible_facts['services']['zabbix-agent2.service']['state'] == "running"
+        quiet: true

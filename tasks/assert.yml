@@ -1,5 +1,12 @@
 ---
 
+- name: assert | Test zabbix_agent_package
+  ansible.builtin.assert:
+    that:
+      - zabbix_agent_package is defined
+      - zabbix_agent_package in [ "zabbix-agent", "zabbix-agent2" ]
+    quiet: true
+
 - name: assert | Test zabbix_agent_server_address
   ansible.builtin.assert:
     that:

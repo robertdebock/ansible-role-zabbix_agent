@@ -1,6 +1,6 @@
 ---
-# Zabbix version selection 'zabbix-agent' or 'zabbix-agent2'
-zabbix_agent_version: "zabbix-agent2"
+# Which agent to install: "zabbix-agent2" (default) or "zabbix-agent" (the classic agent).
+zabbix_agent_package: zabbix-agent2
 
 # Values used to configure zabbix_agent.
 zabbix_agent_server_address: "127.0.0.1"
@@ -13,9 +13,5 @@ zabbix_agent_hostname: "{{ ansible_facts['fqdn'] }}"
 zabbix_agent_hostmetadata: system.uname
 zabbix_agent_timeout: 3
 
-# Enable logging of remote commands by setting this value to 1.
+# Enable logging of remote commands by setting this value to 1. (Only used by "zabbix-agent", agent2 has no such option.)
 zabbix_agent_logremotecommands: "1"
-
-# define template to upload
-zabbix_agent_template_src: "{{ 'zabbix_agent2.conf.j2' if zabbix_agent_version == 'zabbix-agent2' else 'zabbix_agentd.conf.j2' }}"
-zabbix_agent_template_dest: "{{ '/etc/zabbix/zabbix_agent2.conf' if zabbix_agent_version == 'zabbix-agent2' else '/etc/zabbix/zabbix_agentd.conf' }}"
