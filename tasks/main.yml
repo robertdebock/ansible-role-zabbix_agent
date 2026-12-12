@@ -48,6 +48,17 @@
   notify:
     - Restart zabbix-agent
 
+- name: Install selinux policy tools
+  ansible.builtin.package:
+    name:
+      - checkpolicy
+      - policycoreutils
+    state: present
+  when:
+    - ansible_facts['os_family'] == "RedHat"
+    - ansible_facts['selinux'].status is defined
+    - ansible_facts['selinux'].status == "enabled"
+
 - name: Place selinux type enforcement
   ansible.builtin.copy:
     src: my-zabbixagent.te
